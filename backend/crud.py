@@ -34,10 +34,9 @@ def create_player(db: Session, player: schemas.PlayerCreate):
     return db_player
 
 def update_player(db: Session, player_id: int, player_data: schemas.PlayerUpdate):
-    """更新球员信息 —— 仅更新非 None 字段，支持局部更新"""
     db_player = db.query(models.Player).filter(models.Player.id == player_id).first()
     if db_player:
-        update_dict = player_data.model_dump()
+        update_dict = player_data.model_dump(exclude_unset=True)
         for key, value in update_dict.items():
             setattr(db_player, key, value)
         db.commit()
@@ -69,10 +68,9 @@ def create_team(db: Session, team: schemas.TeamCreate):
     return db_team
 
 def update_team(db: Session, team_id: int, team_data: schemas.TeamUpdate):
-    """更新球队信息 —— 仅更新非 None 字段，支持局部更新"""
     db_team = db.query(models.Team).filter(models.Team.id == team_id).first()
     if db_team:
-        update_dict = team_data.model_dump()
+        update_dict = team_data.model_dump(exclude_unset=True)
         for key, value in update_dict.items():
             setattr(db_team, key, value)
         db.commit()
