@@ -46,10 +46,9 @@ def delete_team(team_id: int, db: Session = Depends(get_db), current_user: schem
     if db_team is None:
         raise HTTPException(status_code=404, detail="球队不存在。")
     player_count = db.query(models.Player).filter(models.Player.team_id == team_id).count()
-    if player_count == 0:
-        logger.info(f"Cascade deleting team '{db_team.name}' (ID: {team_id}) with {player_count} associated players")
+    logger.info(f"Deleting team '{db_team.name}' (ID: {team_id}) with {player_count} associated players")
     crud.delete_team(db=db, team_id=team_id)
     detail = f"球队「{db_team.name}」删除成功。"
-    if player_count == 0:
+    if player_count > 0:
         detail += f"（已级联删除 {player_count} 名关联球员）"
     return {"detail": detail}

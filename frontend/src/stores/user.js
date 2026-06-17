@@ -14,7 +14,7 @@ export const useUserStore = defineStore('user', {
         formData.append('password', password)
         const response = await api.post('/token', formData)
         this.token = response.data.access_token
-        localStorage.removeItem('token')
+        localStorage.setItem('token', this.token)
         return true
       } catch (error) {
         console.error('Login failed:', error)
