@@ -60,7 +60,7 @@ const openEditModal = (player) => {
   modalMode.value = "edit";
   currentPlayer.value = {
     ...player,
-    team_id: player.id,
+    team_id: player.team_id,
   };
   showModal.value = true;
 };
