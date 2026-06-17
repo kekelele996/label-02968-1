@@ -10,6 +10,7 @@ const modalMode = ref('add')
 const errorMessage = ref('')
 const showConfirmModal = ref(false)
 const confirmDeleteId = ref(null)
+const confirmDeletePlayerCount = ref(0)
 const currentTeam = ref({
   name: '',
   city: '',
@@ -44,18 +45,25 @@ const openEditModal = (team) => {
   showModal.value = true
 }
 
-const openConfirmDelete = (id) => {
+const openConfirmDelete = async (id) => {
   confirmDeleteId.value = id
+  try {
+    const res = await api.get('/players')
+    confirmDeletePlayerCount.value = res.data.filter(p => p.team_id === id).length
+  } catch {
+    confirmDeletePlayerCount.value = 0
+  }
   showConfirmModal.value = true
 }
 
 const confirmDelete = async () => {
   try {
-    await api.delete(`/teams/${confirmDeleteId.value}`)
+    const res = await api.delete(`/teams/${confirmDeleteId.value}`)
+    errorMessage.value = ''
     fetchTeams()
   } catch (error) {
     console.error('Delete failed', error)
-    errorMessage.value = "无法删除: 球队可能有关联的球员"
+    errorMessage.value = error.response?.data?.detail || '删除球队失败，请稍后重试'
     setTimeout(() => errorMessage.value = '', 3000)
   } finally {
     showConfirmModal.value = false
@@ -178,7 +186,7 @@ onMounted(() => {
           </div>
           <h3 class="text-lg font-bold text-white">确认删除</h3>
         </div>
-        <p class="text-slate-300 mb-6">确定要删除该球队吗？删除球队会导致关联球员数据受到影响！</p>
+        <p class="text-slate-300 mb-6">确定要删除该球队吗？<span v-if="confirmDeletePlayerCount > 0" class="text-red-400 font-semibold">该球队下有 {{ confirmDeletePlayerCount }} 名关联球员，删除后这些球员将被一并删除！</span><span v-else>该球队下没有关联球员。</span></p>
         <div class="flex justify-end gap-3">
           <button @click="cancelDelete" class="tech-button-outline">取消</button>
           <button @click="confirmDelete" class="px-4 py-2 rounded-lg bg-red-500/80 hover:bg-red-500 text-white font-medium transition-colors">确定删除</button>
