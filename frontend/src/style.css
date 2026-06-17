@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-tech-dark text-slate-200 antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(
+        circle at 15% 50%,
+        rgba(58, 123, 213, 0.15),
+        transparent 25%
+      ),
+      radial-gradient(
+        circle at 85% 30%,
+        rgba(0, 210, 255, 0.15),
+        transparent 25%
+      );
+    background-size: cover;
+    background-attachment: fixed;
+  }
+}
+
+.glass-panel {
+  @apply bg-tech-panel backdrop-blur-md border border-tech-border rounded-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)];
+}
+
+.glass-input {
+  @apply w-full bg-slate-800/50 border border-slate-600 rounded px-4 py-2 text-white focus:outline-none focus:border-tech-cyan focus:ring-1 focus:ring-tech-cyan transition-colors duration-300;
+}
+
+select.glass-input {
+  @apply appearance-none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.tech-button {
+  @apply px-4 py-2 rounded font-medium transition-all duration-300 transform active:scale-95;
+}
+
+.tech-button-primary {
+  @apply tech-button bg-gradient-to-r from-tech-blue to-tech-cyan text-white shadow-[0_0_15px_rgba(0,210,255,0.4)] hover:shadow-[0_0_25px_rgba(0,210,255,0.6)];
+}
+
+.tech-button-danger {
+  @apply tech-button bg-red-500/80 hover:bg-red-500 text-white border border-red-400;
+}
+
+.tech-button-outline {
+  @apply tech-button bg-transparent border border-tech-cyan text-tech-cyan hover:bg-tech-cyan/10;
+}
